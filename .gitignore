@@ -11,13 +11,6 @@ bpf_bpfeb.o
 *.test
 *.out
 
-# Diretórios de build e distribuição
-build/
-dist/
-bin/
-out/
-release/
-
 # Go build cache
 .go/
 
@@ -26,13 +19,6 @@ vendor/
 
 # IDE e editores
 .vscode/
-.idea/
-*.swp
-*.swo
-*~
-.DS_Store
-*.sublime-project
-*.sublime-workspace
 
 # Logs e arquivos temporários
 *.log
@@ -43,11 +29,9 @@ vendor/
 .env
 .env.local
 
-# OS específicos
-Thumbs.db
 
 # Qualquer binário sem extensão (executáveis compilados)
-server
+server/server
 meu-ebpf-*
 *.exe
 *.dll
