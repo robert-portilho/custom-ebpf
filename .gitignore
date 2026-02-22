@@ -1,0 +1,55 @@
+# Binários compilados
+meu-ebpf
+server/server
+
+# Arquivos objeto eBPF gerados pelo bpf2go
+*.o
+bpf_bpfel.o
+bpf_bpfeb.o
+
+# Arquivos Go gerados
+*.test
+*.out
+
+# Diretórios de build e distribuição
+build/
+dist/
+bin/
+out/
+release/
+
+# Go build cache
+.go/
+
+# Dependências vendoradas
+vendor/
+
+# IDE e editores
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.sublime-project
+*.sublime-workspace
+
+# Logs e arquivos temporários
+*.log
+*.tmp
+*.pprof
+
+# Variáveis de ambiente
+.env
+.env.local
+
+# OS específicos
+Thumbs.db
+
+# Qualquer binário sem extensão (executáveis compilados)
+server
+meu-ebpf-*
+*.exe
+*.dll
+*.so
+*.dylib
