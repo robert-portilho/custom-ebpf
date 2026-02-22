@@ -13,7 +13,7 @@ func handler(w http.ResponseWriter, r *http.Request) {
 		msg = "sem_parametro"
 	}
 
-	fmt.Fprintf(w, "Enviando para o eBPF: %s\n", msg)
+	//fmt.Fprintf(w, "Enviando para o eBPF: %s\n", msg)
 
 	// Usa logger que escreve em stdout (gera syscall write)
 	log.Println(msg)

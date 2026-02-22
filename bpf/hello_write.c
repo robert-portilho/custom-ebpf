@@ -12,6 +12,17 @@ struct trace_event_raw_sys_enter {
     unsigned long args[6];
 };
 
+/* Estrutura do evento para exportar ao user-space */
+struct write_event {
+    char message[256];
+};
+
+/* Ring buffer para comunicação com user-space */
+struct {
+    __uint(type, BPF_MAP_TYPE_RINGBUF);
+    __uint(max_entries, 256 * 1024);
+} events SEC(".maps");
+
 SEC("tracepoint/syscalls/sys_enter_write")
 int handle_write(struct trace_event_raw_sys_enter *ctx) {
     char comm[16];
@@ -36,7 +47,12 @@ int handle_write(struct trace_event_raw_sys_enter *ctx) {
 
     unsigned int toread = count < sizeof(msg)-1 ? count : sizeof(msg)-1;
     if (bpf_probe_read_user_str(msg, toread+1, (const void *)buf) > 0) {
-        bpf_printk("eBPF-log: %s\n", msg);
+        // Aloca espaço no ring buffer e envia para user-space
+        struct write_event *e = bpf_ringbuf_reserve(&events, sizeof(*e), 0);
+        if (!e) return 0;
+        
+        bpf_probe_read_user_str(e->message, sizeof(e->message), (const void *)buf);
+        bpf_ringbuf_submit(e, 0);
     }
     return 0;
 }
